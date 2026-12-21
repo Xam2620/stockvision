@@ -1,5 +1,5 @@
 // StockVision: guarda la app para que abra rápido; los datos siempre se piden en línea.
-var CACHE='stockvision-prueba-v1';
+var CACHE='stockvision-prueba-v2';
 var ARCHIVOS=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/escudo.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ARCHIVOS);}));self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==CACHE;}).map(function(n){return caches.delete(n);}));}));self.clients.claim();});
